@@ -9,6 +9,7 @@ import { CoffeeDetailsModule } from './modules/coffeeDetails/coffeeDetails.modul
 import { Env, envSchema } from './config/env.schema.js';
 import { UsersModule } from './modules/users/users.module.js';
 import { AuthModule } from './modules/auth/auth.module.js';
+import { ReportsModule } from './modules/reports/reports.module.js';
 
 @Module({
   imports: [
@@ -56,6 +57,7 @@ import { AuthModule } from './modules/auth/auth.module.js';
     CoffeeDetailsModule,
     UsersModule,
     AuthModule,
+    ReportsModule,
   ],
 })
 export class AppModule {}

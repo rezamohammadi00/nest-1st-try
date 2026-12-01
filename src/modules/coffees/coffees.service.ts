@@ -17,19 +17,17 @@ export class CoffeesService {
   constructor(
     @InjectRepository(Coffee)
     private readonly coffeesRepository: Repository<Coffee>,
-  ) { }
+  ) {}
 
   findAll(paginationQueryDto: PaginationQueryDto): Promise<Coffee[]> {
     const { limit = 10, page = 1 } = paginationQueryDto;
-    return this.coffeesRepository.find(
-      {
-        relations: {
-          coffee_detail: true
-        },
-        skip: (page - 1) * limit,
-        take: limit,
-      }
-    );
+    return this.coffeesRepository.find({
+      relations: {
+        coffee_detail: true,
+      },
+      skip: (page - 1) * limit,
+      take: limit,
+    });
   }
 
   async findOne(id: string): Promise<Coffee> {
@@ -62,9 +60,18 @@ export class CoffeesService {
   }
 
   async remove(id: string): Promise<void> {
-    const { affected } = await this.coffeesRepository.delete(id) // =~ touched 
+    const { affected } = await this.coffeesRepository.delete(id); // =~ touched
     if (!affected) {
       throw new NotFoundException();
     }
+  }
+
+  async revenue() {
+    const revenue = await this.coffeesRepository
+      .createQueryBuilder('coffee')
+      .select('SUM(coffee.price)', 'revenue')
+      .getRawOne();
+
+    return Number(revenue.revenue);
   }
 }

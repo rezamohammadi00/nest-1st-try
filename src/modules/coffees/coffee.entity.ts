@@ -16,8 +16,11 @@ export class Coffee {
 
   // TypeORM columns are NOT NULL by default,
   @Column()
-  @Index()  // EXPLAIN ANALYZE SELECT * FROM coffees where name='li';   (or: WHERE name LIKE '12%') 
+  @Index() // EXPLAIN ANALYZE SELECT * FROM coffees where name='li';   (or: WHERE name LIKE '12%')
   name: string;
+
+  @Column()
+  price: number;
 
   @OneToOne(() => CoffeeDetail, (detail) => detail.coffee)
   coffee_detail?: Relation<CoffeeDetail>; // (?) -> So sometimes it exists, and sometimes it does not. The ? describes that honestly.

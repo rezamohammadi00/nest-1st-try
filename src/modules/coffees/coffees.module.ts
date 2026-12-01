@@ -9,11 +9,10 @@ import { CoffeesController } from './coffees.controller.js';
 import { CoffeesService } from './coffees.service.js';
 import { Coffee } from './coffee.entity.js';
 
-
 @Module({
   imports: [TypeOrmModule.forFeature([Coffee])],
   controllers: [CoffeesController],
   providers: [CoffeesService],
-  // exports:[CoffeesService]
+  exports: [CoffeesService],
 })
-export class CoffeesModule { }
+export class CoffeesModule {}
